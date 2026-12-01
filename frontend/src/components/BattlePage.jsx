@@ -1,7 +1,7 @@
 import { useState } from "react";
 import PromptBar from "./PromptBar";
 import FighterCard from "./FightCard";
-import { PaperclipIcon } from "./icons";
+import { PaperclipIcon } from "./Icons";
 
 export default function BattlePage({
   prompt,
@@ -47,7 +47,7 @@ export default function BattlePage({
               Engaging AI Models
             </h3>
             <p className="text-sm text-(--muted)">
-              Mistral AI and Cohere are preparing their answers, and Gemini is ready to judge...
+              Groq and Cohere are preparing their answers, and Gemini is ready to judge...
             </p>
           </div>
         </div>
@@ -59,8 +59,9 @@ export default function BattlePage({
     return null;
   }
 
+  const isDraw = mock.leftScore === mock.rightScore;
   const leftWins = mock.leftScore > mock.rightScore;
-  const winner = leftWins ? "Mistral" : "Cohere";
+  const winner = isDraw ? "Draw" : leftWins ? "Groq" : "Cohere";
   const winnerScore = leftWins ? mock.leftScore : mock.rightScore;
   const otherScore = leftWins ? mock.rightScore : mock.leftScore;
   const margin = Math.abs(mock.leftScore - mock.rightScore).toFixed(1);
@@ -81,7 +82,7 @@ export default function BattlePage({
       <div className={`arena-grid mb-6.5 grid grid-cols-[1fr_auto_1fr] items-start gap-5 transition-opacity ${isRerunning ? "opacity-45" : "opacity-100"}`}>
         <FighterCard
           side="left"
-          name="Mistral"
+          name="Grok"
           corner="Blue corner"
           content={mock.left}
           time={mock.leftTime}
@@ -91,7 +92,7 @@ export default function BattlePage({
 
         <div className="vs-divider flex flex-col items-center justify-center gap-2.5 pt-12.5">
           <div className="vs-line min-h-15 w-0.5 flex-1 bg-linear-to-b from-(--blue) to-(--red) opacity-35" />
-          <div className="display flex h-16 w-16 items-center justify-center rounded-full border-2 border-(--border) bg-linear-to-br from-(--blue-dim) to-(--red-dim) text-[19px] font-bold">
+          <div className="display flex h-11 w-15 items-center justify-center rounded-full border-2 text-[#bd2a2a] text-[19px] font-bold">
             VS
           </div>
           <div className="vs-line min-h-15 w-0.5 flex-1 bg-linear-to-b from-(--blue) to-(--red) opacity-35" />
@@ -108,49 +109,49 @@ export default function BattlePage({
         />
       </div>
 
-      <div className="mb-6.5 flex flex-wrap items-center justify-between gap-4 rounded-(--radius) border border-(--gold) bg-linear-to-b from-(--surface) to-(--surface-2) p-5 px-6.5 shadow-(--win-glow)">
+      <div className="mb-6.5 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#242B2D] p-5 px-6.5 shadow-(--win-glow)">
         <div className="flex">
           <div>
-            <div className="font-['Oswald'] text-[15px] font-bold uppercase tracking-[.08em] text-(--white)">
-              Winner
+            <div className="font-['Oswald'] text-[16px] font-bold px-2 py-0.2  rounded-xl border-2 uppercase tracking-[.09em] text-[#e49036]">
+              {isDraw ? "Result" : "Winner"}
             </div>
-            <div className="font-['Oswald'] text-[19px] font-bold text-(--red)">
+            <div className="font-['Oswald'] text-[19px] font-bold mt-3 text-red-600 uppercase ">
               {winner}
             </div>
           </div>
         </div>
 
-        <div className="mono text-[15px] text-(--muted)">
-          <b className="text-(--text)">{winnerScore.toFixed(1)}</b> vs{" "}
-          <b className="text-(--text)">{otherScore.toFixed(1)}</b>
+        <div className="mono text-[15px] ">
+          <b className="text-white">{winnerScore.toFixed(1)}</b> vs{" "}
+          <b className="text-white">{otherScore.toFixed(1)}</b>
         </div>
 
-        <div className="rounded-full border border-(--red) bg-(--red-dim) px-3.5 py-2 mono text-[13px] font-bold text-(--red)">
-          +{margin} margin
+        <div className="rounded-full border border-green-600 bg-(--red-dim) px-3.5 py-2 mono text-[13px] font-bold text-green-400">
+          {isDraw ? "Tied" : `+${margin} margin`}
         </div>
       </div>
 
-      <div className="mb-7.5 rounded-(--radius) border border-(--border) bg-(--surface) p-6.5">
+      <div className="mb-7.5 rounded-2xl bg-[#242B2D] p-6.5">
         <div className="mb-5 flex items-center gap-2.5">
-          <h3 className="font-['Oswald'] text-[19px] font-semibold uppercase tracking-[.02em]">
+          <h3 className="font-['Oswald'] text-[22px] font-semibold uppercase tracking-[.02em]">
             Judge's recommendation
           </h3>
         </div>
 
         <div className="verdict-grid grid grid-cols-2 gap-5">
-          <VerdictColumn color="blue" name="Mistral" text={mock.reasonLeft} />
+          <VerdictColumn color="blue" name="Grok" text={mock.reasonLeft} />
           <VerdictColumn color="red" name="Cohere" text={mock.reasonRight} />
         </div>
 
-        <div className="mt-5 border-t border-dashed border-(--border) pt-5">
-          <h4 className="mb-3 text-[13px] font-bold uppercase tracking-[.06em] text-(--muted)">
+        <div className="mt-10 border-t border-dashed border-[#7B8285]  pt-5">
+          <h4 className="mb-3 text-[22px] font-bold uppercase tracking-[.06em] text-[#CDDCEO]">
             Improvement areas
           </h4>
 
-          <div className="flex flex-col gap-2.25 text-sm leading-normal">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8 text-sm leading-normal">
             <div className="flex gap-2.5">
-              <span className="h-fit rounded-md bg-(--blue-dim) px-2 py-0.75 text-[11px] font-bold text-(--blue)">
-                Mistral
+              <span className="h-fit  bg-(--blue-dim) px-2 py-0.75 text-[11px] font-bold text-(--blue)">
+                Groq
               </span>
               <span>
                 Trade one technical aside for a second everyday analogy — the
@@ -158,7 +159,7 @@ export default function BattlePage({
               </span>
             </div>
             <div className="flex gap-2.5">
-              <span className="h-fit rounded-md bg-(--red-dim) px-2 py-0.75 text-[11px] font-bold text-(--red)">
+              <span className="h-fit  bg-(--red-dim) px-2 py-0.75 text-[11px] font-bold text-(--red)">
                 Cohere
               </span>
               <span>

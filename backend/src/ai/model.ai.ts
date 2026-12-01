@@ -1,21 +1,26 @@
 import { ChatGroq } from "@langchain/groq";
-import { ChatMistralAI } from "@langchain/mistralai";
-import { ChatDeepSeek } from "@langchain/deepseek";
+import { ChatCohere } from "@langchain/cohere";
+import { ChatGoogle } from "@langchain/google";
 
 import config from "../config/config.js";
 
 export const groqAiModel = new ChatGroq({
-    model: "llama-3.3-70b-versatile",
+    model: "openai/gpt-oss-20b",
     apiKey: config.GROQ_API_KEY,
+    temperature: 0,
+    reasoningEffort: "medium",
+    maxTokens: 1024,
 });
 
-export const mistralAIModel = new ChatMistralAI({
-    model: "mistral-medium-latest",
-    apiKey: config.MISTRAL_API_KEY,
+export const geminiAiModel = new ChatGoogle({
+    model: "gemini-3.5-flash-lite",
+    apiKey: config.GEMINI_API_KEY,
+    temperature: 0,
 });
 
-export const deepseekAiModel = new ChatDeepSeek({
-    model: "deepseek-flash",
-    apiKey: config.DEEPSEEK_API_KEY,
+export const cohereAiModel = new ChatCohere({
+    model: "command-r7b-12-2024",
+    apiKey: config.COHERE_API_KEY,
+    temperature: 0,
 });
 

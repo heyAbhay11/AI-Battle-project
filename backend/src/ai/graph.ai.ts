@@ -1,6 +1,6 @@
 import { StateSchema, type GraphNode, START, END, StateGraph } from "@langchain/langgraph";
 import z from "zod";
-import { deepseekAiModel, groqAiModel, mistralAIModel } from "./model.ai.js";
+import { cohereAiModel, groqAiModel,geminiAiModel } from "./model.ai.js";
 import { createAgent, HumanMessage, providerStrategy,toolStrategy } from "langchain";
 
 
@@ -20,13 +20,13 @@ const state = new StateSchema({
 
 const solutionNode: GraphNode<typeof state> = async (state) => {
 
-    const [mistralResponse, deepseekResponse] = await Promise.all([ //promise.all is used to run both model get both responses at the same time and wait for both to finish 
-        mistralAIModel.invoke(state.problem),
-        deepseekAiModel.invoke(state.problem)
+    const [groqResponse, cohereResponse] = await Promise.all([ //promise.all is used to run both model get both responses at the same time and wait for both to finish 
+        groqAiModel.invoke(state.problem),
+        cohereAiModel.invoke(state.problem)
     ])
     return {
-        solution_1: mistralResponse.text,
-        solution_2: deepseekResponse.text,
+        solution_1: groqResponse.text,
+        solution_2: cohereResponse.text,
     };
 }
 
@@ -35,7 +35,7 @@ const judgeNode: GraphNode<typeof state> = async (state) => {
     const { problem, solution_1, solution_2 } = state
 
     const judge = createAgent({
-        model: groqAiModel,
+        model: geminiAiModel,
         responseFormat: providerStrategy(z.object({
             solution_1_score: z.number().min(0).max(10),
             solution_2_score: z.number().min(0).max(10),

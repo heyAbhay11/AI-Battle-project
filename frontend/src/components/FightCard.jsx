@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { CopyIcon } from "./icons";
+import { CopyIcon } from "./Icons";
 import { marked } from "marked";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
 const renderMarkdownWithKatex = (text) => {
   if (!text) return "";
+  if (typeof text !== "string") {
+    return String(text);
+  }
 
   // 1. Process block math: $$math$$
   let processed = text.replace(/\$\$([\s\S]+?)\$\$/g, (match, math) => {
@@ -57,8 +60,8 @@ export default function FighterCard({
   return (
     <div
       className={`overflow-hidden rounded-(--radius) border border-(--border) bg-(--surface) shadow-(--shadow) transition-opacity duration-300 ${
-        isLeft ? "border-t-[3px] border-t-(--blue)" : "border-t-[3px] border-t-(--red)"
-      } ${dimmed ? "opacity-45" : "opacity-100"}`}
+        isLeft ? "border-t-[3px] border-t-white" : "border-t-[3px] border-t-white"
+      } ${dimmed ? "opacity-45" : "opacity-90"}`}
     >
       <div className="flex items-center justify-between border-b border-(--border) pt-4 pb-2 px-4.5">
         <div className="flex items-center gap-2.5">
@@ -90,7 +93,7 @@ export default function FighterCard({
       </div>
 
       <div 
-        className="min-h-47.5 max-h-112.5 overflow-y-auto flex-1 p-4.5 text-[17px] leading-[1.65] markdown-content [&::-webkit-scrollbar]:hidden [scrollbar-width:none] [-ms-overflow-style:none]"
+        className="min-h-47.5 max-h-112.5 overflow-y-auto flex-1 p-4.5 text-[17px] leading-[1.65] markdown-content [&::-webkit-scrollbar]:hidden scrollbar-none [-ms-overflow-style:none]"
         dangerouslySetInnerHTML={{ __html: renderMarkdownWithKatex(content) }}
       />
 

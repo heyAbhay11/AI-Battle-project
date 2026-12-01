@@ -11,40 +11,14 @@ export const examples = [
 
 export const mockPool = [
   {
-    left: (
-      <>
-        <p>
-          Docker packages an application together with everything it needs to
-          run — code, libraries, settings — into a single unit called a{" "}
-          <code>container</code>.
-        </p>
-        <p>
-          Think of it like a shipping container: it fits the same way onto any
-          ship, truck, or crane, regardless of what's inside. A Docker
-          container runs the same way on your laptop, a colleague's machine, or
-          a server, because the surrounding environment (namespaces, cgroups,
-          the kernel) is handled consistently underneath it.
-        </p>
-      </>
-    ),
-    right: (
-      <>
-        <p>
-          Imagine packing a suitcase that works in every country, no matter the
-          power outlets or climate. That's what Docker does for software.
-        </p>
-        <p>
-          It bundles your app with everything it depends on into one sealed box
-          called a <strong>container</strong>. That box runs identically on your
-          laptop, your teammate's laptop, or a server in the cloud — no more
-          "but it worked on my machine."
-        </p>
-        <p>
-          You build the box once with a <code>Dockerfile</code>, and anyone can
-          run it anywhere Docker is installed.
-        </p>
-      </>
-    ),
+    left: `Docker packages an application together with everything it needs to run — code, libraries, settings — into a single unit called a \`container\`.
+
+Think of it like a shipping container: it fits the same way onto any ship, truck, or crane, regardless of what's inside. A Docker container runs the same way on your laptop, a colleague's machine, or a server, because the surrounding environment is handled consistently underneath it.`,
+    right: `Imagine packing a suitcase that works in every country, no matter the power outlets or climate. That's what Docker does for software.
+
+It bundles your app with everything it depends on into one sealed box called a **container**. That box runs identically on your laptop, your teammate's laptop, or a server in the cloud — no more "but it worked on my machine."
+
+You build the box once with a \`Dockerfile\`, and anyone can run it anywhere Docker is installed.`,
     leftScore: 7.4,
     rightScore: 8.6,
     leftTime: "1.8s",
@@ -55,32 +29,12 @@ export const mockPool = [
       'Opens with a shipping-container analogy that maps cleanly onto the real concept, keeps every sentence jargon-free, and closes with one concrete example. Slightly longer, but nothing needs re-reading.',
   },
   {
-    left: (
-      <>
-        <p>
-          Sure — here's a plainer pass. A container is like a lunchbox that
-          already has everything your food needs inside it, so it tastes the
-          same no matter whose kitchen you're in.
-        </p>
-        <p>
-          Docker builds that lunchbox once, and it opens the same way on any
-          computer that has Docker installed.
-        </p>
-      </>
-    ),
-    right: (
-      <>
-        <p>
-          Docker is a tool that puts your app in a self-contained box so it
-          behaves the same everywhere. You describe what goes in the box once,
-          then that exact box can be copied and run on any machine — your
-          laptop, a teammate's laptop, or a live server — without surprises.
-        </p>
-        <p>
-          The big win: you stop debugging "it works on my machine" problems.
-        </p>
-      </>
-    ),
+    left: `Sure — here's a plainer pass. A container is like a lunchbox that already has everything your food needs inside it, so it tastes the same no matter whose kitchen you're in.
+
+Docker builds that lunchbox once, and it opens the same way on any computer that has Docker installed.`,
+    right: `Docker is a tool that puts your app in a self-contained box so it behaves the same everywhere. You describe what goes in the box once, then that exact box can be copied and run on any machine — your laptop, a teammate's laptop, or a live server — without surprises.
+
+The big win: you stop debugging "it works on my machine" problems.`,
     leftScore: 8.1,
     rightScore: 7.9,
     leftTime: "1.6s",

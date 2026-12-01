@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRightIcon, PaperclipIcon } from "./icons";
+import { ArrowRightIcon, PaperclipIcon } from "./Icons";
 
 export default function LandingPage({ examples, onStartBattle }) {
   const [input, setInput] = useState("");
@@ -11,30 +11,30 @@ export default function LandingPage({ examples, onStartBattle }) {
   return (
     <section className="min-h-[calc(100dvh-4.5rem)] w-full px-6 pb-10 pt-19">
       <div className="text-center">
-        <div className="mx-auto mb-6.5 inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--surface) px-3.5 py-1.75 text-[12.5px] font-semibold uppercase tracking-[.14em] text-(--muted)">
-          <span className="h-1.5 w-1.5 rounded-full bg-(--red) shadow-[0_0_8px_var(--red)]" />
+        <div className="mx-auto mb-6.5 inline-flex items-center gap-2 rounded-full border border-[rgba(255,255,255,0.08)] bg-[#15181e] px-3.5 py-1.75 text-[12.5px] font-semibold uppercase tracking-[.14em] text-[#8b949e]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#7E9197] shadow-[0_0_8px_rgba(239,68,68,0.35)]" />
           Two models. One prompt. A verdict.
         </div>
 
         <h1 className="display text-[clamp(44px,7vw,84px)] font-bold leading-[.98]">
           Same prompt Different 
           <br />
-          minds  <span className="text-(--red)">One winner</span>
+          minds  <span className="text-[#ffb627]">One winner</span>
         </h1>
 
-        <p className="mx-auto mt-6 max-w-140 text-[18px] leading-[1.6] text-(--muted)">
+        <p className="mx-auto mt-6 max-w-140 text-[18px] leading-[1.6] text-[#8b949e]">
           Send one question to two AI models at once, then let an independent
           judge model score both answers on accuracy, clarity, and usefulness
           so you don't have to guess which one to trust.
         </p>
 
-        <div className="mx-auto mt-11 flex max-w-180 items-center gap-2.5 rounded-[18px]   bg-(--surface) p-2 pl-5.5">
+        <div className="mx-auto mt-11 flex max-w-180 items-center gap-2.5 rounded-[18px] bg-[#15181e] p-2 pl-5.5">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && submit()}
             placeholder="Ask anything… "
-            className="min-w-0 flex-1 border-0 bg-transparent py-3.5 text-[16.5px] text-(--text) outline-none focus:outline-none focus-visible:outline-none placeholder:text-(--muted)"
+            className="min-w-0 flex-1 border-0 bg-transparent py-3.5 text-[16.5px] text-[#f0f2f5] outline-none focus:outline-none focus-visible:outline-none placeholder:text-[#8b949e]"
           />
 
           <button
@@ -58,7 +58,7 @@ export default function LandingPage({ examples, onStartBattle }) {
               key={example}
               type="button"
               onClick={() => onStartBattle(example)}
-              className="cursor-pointer rounded-full border border-(--border) bg-(--surface) px-3.5 py-2 text-[13.5px] text-(--muted) transition hover:border-(--red) hover:bg-(--red-dim) hover:text-(--text)"
+              className="cursor-pointer rounded-full border border-[rgba(255,255,255,0.08)] bg-[#15181e] px-3.5 py-2 text-[13.5px] text-[#8b949e] transition hover:border-[#ef4444] hover:bg-[rgba(239,68,68,0.12)] hover:text-[#f0f2f5]"
             >
               {example}
             </button>
@@ -70,7 +70,7 @@ export default function LandingPage({ examples, onStartBattle }) {
         <h2 className="display mt-2 text-[clamp(28px,4vw,38px)] font-bold">
           How a battle works
         </h2>
-        <p className="mt-2.5 text-(--muted)">Three moves, every time.</p>
+        <p className="mt-2.5 text-[#8b949e]">Three moves, every time.</p>
       </div>
 
       <div className="steps relative grid grid-cols-3">
@@ -81,24 +81,24 @@ export default function LandingPage({ examples, onStartBattle }) {
         ].map(([number, title, description], index) => (
           <div key={number} className="relative z-1 px-4.5 text-center">
             <div
-              className={`mx-auto mb-4.5 flex h-13 w-13 items-center justify-center  rounded-full   border-2 bg-(--surface) font-['Oswald'] text-[19px] font-semibold ${index === 0
-                  ? "border-(--blue) text-(--blue)"
+              className={`mx-auto mb-4.5 flex h-13 w-13 items-center justify-center rounded-full border-2 bg-[#15181e] font-['Oswald'] text-[19px] font-semibold ${index === 0
+                  ? "bg-[#edede9] text-[#191B1C]"
                   : index === 1
-                    ? "border-(--gold) text-(--gold)"
-                    : "border-(--red) text-(--red) shadow-[0_0_20px_var(--red-glow)]"
+                    ? "bg-[#edede9] text-[#191B1C]"
+                    : "bg-[#edede9] text-[#191B1C]"
                 }`}
             >
               {number}
             </div>
             <h3 className="mb-2 text-[17px] font-bold">{title}</h3>
-            <p className="text-[14px] leading-[1.55] text-(--muted)">
+            <p className="text-[14px] leading-[1.55] text-[#8b949e]">
               {description}
             </p>
           </div>
         ))}
       </div>
 
-      <footer className="px-6 pb-0 pt-17.5 text-center text-[13px] text-(--muted)">
+      <footer className="px-6 pb-0 pt-17.5 text-center text-[13px] text-[#8b949e]">
         AI Chat Arena — built for people who want a second opinion on their
         second opinion.
       </footer>

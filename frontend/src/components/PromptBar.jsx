@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeftIcon, EditIcon } from "./icons";
+import { ArrowLeftIcon, EditIcon } from "./Icons";
 
 export default function PromptBar({ prompt, onBack, onRerun }) {
   const [editing, setEditing] = useState(false);
